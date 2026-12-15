@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareSL — Sri Lankan Doctor Channeling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+              <path d="M3 12h3l2-4 3 8 2-4h8" stroke="#0284C7" stroke-width="1.8" opacity="0.9"></path>
+            </svg>
+          </span>
+          <span class="brand-name">CareSL</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#doctors" class="nav-link active">Find Doctors</a>
+          <a href="#specialties" class="nav-link">Specialties</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#doctors" class="btn-header-cta">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">calendar_month</span>
+            <span>Book Slot</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="material-symbols-outlined icon-22">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-nav" class="mobile-nav hidden" aria-label="Mobile navigation">
+        <a href="#doctors" class="mobile-nav-link">Find Doctors</a>
+        <a href="#specialties" class="mobile-nav-link">Specialties</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+      </nav>
+    </header>
+
+    <main id="top" class="main-content">
+      <!-- Hero & Search Section -->
+      <section class="hero-section">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 class="hero-title">Channel trusted Sri Lankan doctors in minutes</h1>
+            <p class="hero-subtitle">
+              Search specialists across Colombo, Kandy, Galle, and Negombo. Clear fees in LKR and instant appointment reference.
+            </p>
+          </div>
+
+          <form id="search-form" class="search-card">
+            <label class="field-group field-doctor">
+              <span class="field-label">Doctor or Specialty</span>
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined input-icon" aria-hidden="true">search</span>
+                <input id="search-query" type="search" placeholder="e.g., Dr. Kasun or Cardiologist" class="form-control">
+              </div>
+            </label>
+
+            <label class="field-group field-city">
+              <span class="field-label">City / Hospital</span>
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined input-icon" aria-hidden="true">location_on</span>
+                <select id="search-city" class="form-control">
+                  <option value="All">All Cities &amp; Hospitals</option>
+                  <option value="Colombo">Colombo</option>
+                  <option value="Kandy">Kandy</option>
+                  <option value="Galle">Galle</option>
+                  <option value="Negombo">Negombo</option>
+                </select>
+              </div>
+            </label>
+
+            <label class="field-group field-date">
+              <span class="field-label">Preferred Date</span>
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined input-icon" aria-hidden="true">event</span>
+                <input id="search-date" type="date" value="2026-12-15" class="form-control">
+              </div>
+            </label>
+
+            <div class="field-submit">
+              <button type="submit" class="btn-primary btn-full">
+                <span class="material-symbols-outlined icon-18" aria-hidden="true">search</span>
+                <span>Search</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Specialties Filter Strip -->
+      <section id="specialties" class="container specialties-section">
+        <div class="section-header-row">
+          <h2 class="section-title-md">Specialties</h2>
+          <span id="results-count" class="results-count">Showing 6 doctors</span>
+        </div>
+
+        <div id="specialty-strip" class="specialty-strip" role="group" aria-label="Filter by medical specialty">
+          <button type="button" data-specialty="All" aria-pressed="true" class="specialty-pill active">All</button>
+          <button type="button" data-specialty="General Physician" aria-pressed="false" class="specialty-pill">General Physician</button>
+          <button type="button" data-specialty="Cardiologist" aria-pressed="false" class="specialty-pill">Cardiologist</button>
+          <button type="button" data-specialty="Pediatrician" aria-pressed="false" class="specialty-pill">Pediatrician</button>
+          <button type="button" data-specialty="Dermatologist" aria-pressed="false" class="specialty-pill">Dermatologist</button>
+          <button type="button" data-specialty="ENT" aria-pressed="false" class="specialty-pill">ENT</button>
+          <button type="button" data-specialty="Dental" aria-pressed="false" class="specialty-pill">Dental</button>
+        </div>
+      </section>
+
+      <!-- Doctor Cards Grid -->
+      <section id="doctors" class="container doctors-section">
+        <div id="doctors-grid" class="doctors-grid">
+          <!-- Rendered by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon-wrap">
+            <span class="material-symbols-outlined icon-24" aria-hidden="true">person_search</span>
+          </span>
+          <h3 class="section-title-md">No matching doctors found</h3>
+          <p class="empty-text">Try clearing your city filter or selecting another medical specialty.</p>
+          <button id="reset-filters-btn" type="button" class="btn-primary">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="container how-section">
+        <div class="how-card">
+          <div class="how-header">
+            <h2 class="section-title-lg">How Channeling Works</h2>
+            <p class="muted-text">Three simple steps to reserve your hospital consultation slot.</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-item">
+              <span class="step-icon teal">
+                <span class="material-symbols-outlined icon-20" aria-hidden="true">search</span>
+              </span>
+              <div>
+                <h3 class="step-title">1. Find your specialist</h3>
+                <p class="muted-text">Filter by specialty, hospital, or city across Sri Lanka.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-icon blue">
+                <span class="material-symbols-outlined icon-20" aria-hidden="true">schedule</span>
+              </span>
+              <div>
+                <h3 class="step-title">2. Pick a time slot</h3>
+                <p class="muted-text">Choose an available consultation session and enter patient details.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <span class="step-icon teal">
+                <span class="material-symbols-outlined icon-20" aria-hidden="true">verified</span>
+              </span>
+              <div>
+                <h3 class="step-title">3. Get reference ID</h3>
+                <p class="muted-text">Receive an instant booking code to present at hospital reception.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div>
+            <span class="footer-brand">CareSL Doctor Channeling</span>
+            <p class="muted-text">Support: support@caresol.lk · +94 11 234 5678 (Daily 7:00 AM – 10:00 PM)</p>
+          </div>
+          <div class="emergency-badge">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">emergency</span>
+            <span>For emergencies, visit the nearest hospital or call emergency services.</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="muted-text">Portfolio Demo — Built with semantic HTML, CSS Grid/Flexbox, and vanilla JavaScript.</p>
+          <p class="muted-text">© 2026 CareSL</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Booking & Confirmation Modal -->
+    <dialog id="booking-modal" class="booking-modal" aria-labelledby="modal-title">
+      <!-- Form View -->
+      <div id="booking-form-view" class="modal-body">
+        <header class="modal-header">
+          <div class="modal-doc-info">
+            <img id="modal-doc-img" src="" alt="Selected doctor" class="doc-avatar-sm">
+            <div>
+              <h2 id="modal-title" class="section-title-md">Dr. Kasun Perera</h2>
+              <p id="modal-doc-meta" class="muted-text">Cardiologist · Asiri Central Hospital, Colombo</p>
+            </div>
+          </div>
+          <button id="modal-close-btn" type="button" class="icon-close-btn" aria-label="Close booking dialog">
+            <span class="material-symbols-outlined icon-20">close</span>
+          </button>
+        </header>
+
+        <form id="booking-form" class="modal-form">
+          <div class="field-group">
+            <span class="field-label">Select Time Slot</span>
+            <div id="modal-slots" class="modal-slots"></div>
+          </div>
+
+          <label class="field-group">
+            <span class="field-label">Patient Full Name</span>
+            <input id="patient-name" type="text" required placeholder="e.g., Nimali Jayawardena" class="form-control no-icon">
+          </label>
+
+          <label class="field-group">
+            <span class="field-label">Mobile Number</span>
+            <input id="patient-phone" type="tel" inputmode="numeric" required placeholder="e.g., 077 123 4567" class="form-control no-icon">
+          </label>
+
+          <label class="field-group">
+            <span class="field-label">Note for Doctor (Optional)</span>
+            <input id="patient-note" type="text" placeholder="e.g., Follow-up checkup" class="form-control no-icon">
+          </label>
+
+          <div class="fee-summary-box">
+            <span class="muted-text">Total Consultation Fee</span>
+            <span id="modal-fee" class="mono-price">LKR 3,200</span>
+          </div>
+
+          <footer class="modal-footer">
+            <button id="modal-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary">Confirm Appointment</button>
+          </footer>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="confirmation-view" class="modal-body" hidden>
+        <div class="confirm-header">
+          <div class="confirm-title-wrap">
+            <span class="success-circle">
+              <span class="material-symbols-outlined icon-24" aria-hidden="true">check_circle</span>
+            </span>
+            <div>
+              <h2 class="section-title-md">Appointment Confirmed</h2>
+              <p class="muted-text">Your channeling slot is reserved.</p>
+            </div>
+          </div>
+          <button id="confirm-close-x" type="button" class="icon-close-btn" aria-label="Close confirmation">
+            <span class="material-symbols-outlined icon-20">close</span>
+          </button>
+        </div>
+
+        <div class="receipt-card">
+          <div class="receipt-row receipt-top">
+            <span class="muted-text">Reference ID</span>
+            <span id="confirm-ref-id" class="ref-badge">SL-8492</span>
+          </div>
+          <div class="receipt-row">
+            <span class="muted-text">Doctor</span>
+            <span id="confirm-doctor" class="receipt-val">Dr. Kasun Perera</span>
+          </div>
+          <div class="receipt-row">
+            <span class="muted-text">Date &amp; Time</span>
+            <span id="confirm-slot" class="receipt-val">Today 5:30 PM</span>
+          </div>
+          <div class="receipt-row">
+            <span class="muted-text">Patient</span>
+            <span id="confirm-patient" class="receipt-val">Nimali Jayawardena</span>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">info</span>
+          <p>Non-emergency appointment only. For medical emergencies, please visit the nearest hospital or call emergency services.</p>
+        </div>
+
+        <footer class="modal-footer">
+          <button id="confirm-done-btn" type="button" class="btn-primary btn-done">Done</button>
+        </footer>
+      </div>
+    </dialog>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
